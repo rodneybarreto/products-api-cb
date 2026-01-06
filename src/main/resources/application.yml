@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: products-api-cb
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/productsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false
+    username: sa
+    password: sa
+  jpa:
+    show-sql: true
+    properties:
+        hibernate:
+          format_sql: false
+          ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      evaluations-api-cb:
+        minimum-number-of-calls: 4
+        sliding-window-size: 8
+
+service:
+  evaluations-api:
+    base-url: "http://localhost:8081/evaluations"

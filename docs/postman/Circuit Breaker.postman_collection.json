@@ -1,0 +1,49 @@
+{
+	"info": {
+		"_postman_id": "90346ef3-7248-4bcd-8837-e37038cc1593",
+		"name": "Circuit Breaker",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6675565"
+	},
+	"item": [
+		{
+			"name": "Busca produtos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Busca produtos com avaliações",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/products/33",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"products",
+						"33"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
