@@ -16,14 +16,14 @@ import java.util.*;
 public class EvaluationClient {
 
     private final RestClient restClient;
-    private Map<Long, List<EvaluationResponse>> cache = new HashMap<>();
+    private final Map<Long, List<EvaluationResponse>> cache = new HashMap<>();
 
     @CircuitBreaker(name = "evaluations-api-cb", fallbackMethod = "getEvaluationsFromCache")
     public List<EvaluationResponse> retrieveAllByProductId(Long productId) {
-        return getEvaluations(productId);
+        return this.getEvaluationsFromService(productId);
     }
 
-    private List<EvaluationResponse> getEvaluations(Long productId) {
+    private List<EvaluationResponse> getEvaluationsFromService(Long productId) {
         log.info("Retrieving evaluations for product with id {}", productId);
         var evaluations = restClient.get()
                 .uri("/products/{id}", productId)
@@ -37,6 +37,7 @@ public class EvaluationClient {
     }
 
     private List<EvaluationResponse> getEvaluationsFromCache(Long productId, Throwable e) {
+        log.error("Error message {}", e.getMessage());
         log.info("Retrieving evaluations from cache for product with id {}", productId);
         return cache.getOrDefault(productId, Collections.emptyList());
     }
